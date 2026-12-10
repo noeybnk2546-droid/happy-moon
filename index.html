@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAPPY MOON | ร้านเครื่องดื่มออนไลน์</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink:#df91b3;
+  --pink-dark:#bd648d;
+  --pink-light:#fff0f6;
+  --cream:#fffaf5;
+  --brown:#624653;
+  --white:#ffffff;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+  font-family:'Kanit',sans-serif;
+  background:var(--cream);
+  color:var(--brown);
+}
+
+button,input,select,textarea { font-family:inherit; }
+
+header {
+  background:white;
+  padding:15px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:100;
+  box-shadow:0 2px 12px #00000010;
+}
+
+.logo {
+  font-size:27px;
+  font-weight:700;
+  color:var(--pink-dark);
+}
+
+.logo span { color:#e9bd7d; }
+
+nav {
+  display:flex;
+  gap:22px;
+  align-items:center;
+}
+
+nav a {
+  text-decoration:none;
+  color:var(--brown);
+  font-size:15px;
+}
+
+nav a:hover { color:var(--pink-dark); }
+
+.cart-nav {
+  background:var(--pink);
+  color:white;
+  padding:9px 17px;
+  border-radius:30px;
+  text-decoration:none;
+}
+
+.hero {
+  min-height:440px;
+  padding:70px 8%;
+  display:flex;
+  align-items:center;
+  background:
+    linear-gradient(90deg,#fff1f6ed,#fff1f680),
+    url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1600') center/cover;
+}
+
+.hero-content { max-width:580px; }
+
+.hero h1 {
+  font-size:55px;
+  color:var(--pink-dark);
+  line-height:1.2;
+}
+
+.hero h2 {
+  font-size:25px;
+  margin:15px 0;
+}
+
+.hero p {
+  line-height:1.8;
+  margin-bottom:25px;
+}
+
+.main-btn {
+  display:inline-block;
+  text-decoration:none;
+  background:var(--pink);
+  color:white;
+  padding:12px 28px;
+  border-radius:30px;
+  border:0;
+  cursor:pointer;
+  font-size:16px;
+}
+
+.main-btn:hover { background:var(--pink-dark); }
+
+.section { padding:65px 7%; }
+
+.section-title {
+  text-align:center;
+  margin-bottom:35px;
+}
+
+.section-title h2 {
+  color:var(--pink-dark);
+  font-size:32px;
+}
+
+.section-title p {
+  margin-top:8px;
+  color:#927b85;
+}
+
+.about-box {
+  background:white;
+  border-radius:25px;
+  padding:35px;
+  text-align:center;
+  max-width:850px;
+  margin:auto;
+  line-height:2;
+  box-shadow:0 4px 18px #00000008;
+}
+
+.category-list {
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:25px;
+}
+
+.category-btn {
+  border:1px solid #edc7d8;
+  background:white;
+  color:var(--pink-dark);
+  padding:9px 22px;
+  border-radius:25px;
+  cursor:pointer;
+}
+
+.category-btn.active,
+.category-btn:hover {
+  background:var(--pink);
+  color:white;
+}
+
+.search-box {
+  display:block;
+  max-width:400px;
+  width:100%;
+  padding:12px 18px;
+  margin:0 auto 30px;
+  border:1px solid #edc7d8;
+  border-radius:25px;
+  outline:none;
+}
+
+.product-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:23px;
+}
+
+.product-card {
+  background:white;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 4px 15px #0000000b;
+  transition:.2s;
+}
+
+.product-card:hover { transform:translateY(-5px); }
+
+.product-card img {
+  width:100%;
+  height:180px;
+  object-fit:cover;
+}
+
+.product-info { padding:17px; }
+
+.product-info h3 { font-size:18px; }
+
+.product-info p {
+  font-size:13px;
+  color:#987f8a;
+  margin:5px 0 12px;
+}
+
+.product-bottom {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.price {
+  color:var(--pink-dark);
+  font-size:19px;
+  font-weight:600;
+}
+
+.add-btn {
+  border:0;
+  background:var(--pink);
+  color:white;
+  padding:8px 14px;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+.add-btn:hover { background:var(--pink-dark); }
+
+.cart-box {
+  background:white;
+  border-radius:22px;
+  padding:25px;
+  max-width:850px;
+  margin:auto;
+  box-shadow:0 4px 18px #0000000b;
+}
+
+.cart-item {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  border-bottom:1px solid #f3e2e9;
+  padding:15px 0;
+}
+
+.cart-item h4 { font-size:15px; }
+.cart-item small { color:#9a7e8b; }
+
+.qty-control {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.qty-control button {
+  width:27px;
+  height:27px;
+  border:0;
+  border-radius:50%;
+  background:var(--pink-light);
+  color:var(--pink-dark);
+  cursor:pointer;
+}
+
+.remove-btn {
+  border:0;
+  background:none;
+  color:#c66b83;
+  cursor:pointer;
+  font-size:13px;
+}
+
+.cart-total {
+  text-align:right;
+  font-size:22px;
+  font-weight:600;
+  margin-top:20px;
+  color:var(--pink-dark);
+}
+
+.empty {
+  text-align:center;
+  padding:30px;
+  color:#a18c96;
+}
+
+.order-form {
+  max-width:750px;
+  margin:auto;
+  background:white;
+  border-radius:22px;
+  padding:30px;
+  box-shadow:0 4px 18px #0000000b;
+}
+
+.form-group { margin-bottom:17px; }
+
+.form-group label {
+  display:block;
+  margin-bottom:7px;
+  font-weight:500;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width:100%;
+  padding:12px;
+  border:1px solid #e9cbd8;
+  border-radius:10px;
+  outline:none;
+  background:white;
+  font-size:15px;
+}
+
+.form-group textarea {
+  min-height:90px;
+  resize:vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color:var(--pink);
+}
+
+.hidden { display:none !important; }
+
+.qr-box {
+  text-align:center;
+  background:var(--pink-light);
+  padding:20px;
+  border-radius:15px;
+}
+
+.qr-box img {
+  width:210px;
+  max-width:100%;
+  display:block;
+  margin:15px auto;
+  border-radius:10px;
+}
+
+.order-summary {
+  background:#fff5f9;
+  padding:18px;
+  border-radius:15px;
+  margin-bottom:20px;
+  line-height:2;
+}
+
+.history-box {
+  max-width:850px;
+  margin:auto;
+}
+
+.history-item {
+  background:white;
+  border-radius:15px;
+  padding:18px;
+  margin-bottom:15px;
+  line-height:1.9;
+  box-shadow:0 3px 12px #00000008;
+}
+
+.history-item button {
+  background:#f6dce7;
+  border:0;
+  border-radius:15px;
+  padding:7px 14px;
+  color:#9b5574;
+  cursor:pointer;
+}
+
+footer {
+  text-align:center;
+  padding:35px 15px;
+  background:#f7e4ec;
+  line-height:2;
+}
+
+@media(max-width:700px) {
+  header {
+    flex-direction:column;
+    gap:10px;
+  }
+
+  nav {
+    gap:12px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+  nav a { font-size:13px; }
+
+  .hero {
+    min-height:380px;
+    padding:50px 7%;
+  }
+
+  .hero h1 { font-size:40px; }
+  .hero h2 { font-size:21px; }
+
+  .section { padding:45px 5%; }
+  .cart-item { flex-wrap:wrap; }
+  .order-form { padding:20px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🌙 HAPPY <span>MOON</span></div>
+
+  <nav>
+    <a href="#home">หน้าแรก</a>
+    <a href="#about">เกี่ยวกับเรา</a>
+    <a href="#menu">เมนู</a>
+    <a href="#history">ประวัติออเดอร์</a>
+    <a href="#cart" class="cart-nav">🛒 ตะกร้า (<span id="cartCount">0</span>)</a>
+  </nav>
+</header>
+
+<!-- หน้าแรก -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>HAPPY MOON 🌙</h1>
+    <h2>เติมความสุขในทุกแก้ว</h2>
+    <p>
+      เครื่องดื่มแสนอร่อยที่พร้อมเติมความสดชื่น
+      ให้ทุกวันของคุณพิเศษยิ่งขึ้น
+      เลือกเมนูโปรดและสั่งซื้อได้ง่าย ๆ ผ่านเว็บไซต์ของเรา
+    </p>
+    <a href="#menu" class="main-btn">เลือกเครื่องดื่มเลย 💗</a>
+  </div>
+</section>
+
+<!-- เกี่ยวกับเรา -->
+<section class="section" id="about">
+  <div class="section-title">
+    <h2>เกี่ยวกับ HAPPY MOON</h2>
+    <p>ความสุขเล็ก ๆ ที่เสิร์ฟให้คุณในทุกวัน</p>
+  </div>
+
+  <div class="about-box">
+    <h2>🌙 ยินดีต้อนรับสู่ HAPPY MOON</h2>
+    <p>
+      HAPPY MOON เป็นร้านจำหน่ายเครื่องดื่มออนไลน์
+      ที่ให้ความสำคัญกับรสชาติ ความสดใหม่ และความสะดวกสบาย
+      เรามีเครื่องดื่มหลากหลายประเภท ทั้งกาแฟ ชา โซดา
+      และเครื่องดื่มเพื่อสุขภาพ
+      พร้อมให้ทุกคนเลือกซื้อได้อย่างง่ายดาย
+    </p>
+    <p>💗 HAPPY MOON เติมความสุขได้ทุกวัน</p>
+  </div>
+</section>
+
+<!-- เมนูสินค้า -->
+<section class="section" id="menu">
+  <div class="section-title">
+    <h2>เมนูเครื่องดื่มของเรา 🥤</h2>
+    <p>เลือกความอร่อยที่คุณชื่นชอบ</p>
+  </div>
+
+  <input
+    type="text"
+    id="searchInput"
+    class="search-box"
+    placeholder="🔍 ค้นหาเครื่องดื่ม..."
+    oninput="showProducts()"
+  >
+
+  <div class="category-list">
+    <button class="category-btn active" onclick="filterMenu('ทั้งหมด',this)">ทั้งหมด</button>
+    <button class="category-btn" onclick="filterMenu('กาแฟ',this)">☕ กาแฟ</button>
+    <button class="category-btn" onclick="filterMenu('ชา',this)">🍵 ชา</button>
+    <button class="category-btn" onclick="filterMenu('โซดา',this)">🥤 โซดา</button>
+    <button class="category-btn" onclick="filterMenu('สุขภาพ',this)">🍓 สุขภาพ</button>
+  </div>
+
+  <div class="product-grid" id="productList"></div>
+</section>
+
+<!-- ตะกร้าสินค้า -->
+<section class="section" id="cart">
+  <div class="section-title">
+    <h2>🛒 ตะกร้าสินค้า</h2>
+    <p>ตรวจสอบรายการเครื่องดื่มก่อนสั่งซื้อ</p>
+  </div>
+
+  <div class="cart-box">
+    <div id="cartItems">
+      <div class="empty">ยังไม่มีสินค้าในตะกร้า 🌙</div>
+    </div>
+
+    <div class="cart-total">
+      รวมทั้งหมด: <span id="total">0</span> บาท
+    </div>
+
+    <button class="main-btn" style="width:100%;margin-top:20px"
+      onclick="goToOrder()">
+      ดำเนินการสั่งซื้อ 💗
+    </button>
+  </div>
+</section>
+
+<!-- ระบบสั่งซื้อ -->
+<section class="section" id="checkout">
+  <div class="section-title">
+    <h2>📝 ข้อมูลการสั่งซื้อ</h2>
+    <p>กรอกข้อมูลเพื่อยืนยันคำสั่งซื้อ</p>
+  </div>
+
+  <form class="order-form" id="orderForm">
+
+    <div class="order-summary">
+      <h3>รายการที่สั่งซื้อ</h3>
+      <div id="checkoutItems">ยังไม่มีสินค้า</div>
+      <hr>
+      <strong>ยอดรวม: <span id="checkoutTotal">0</span> บาท</strong>
+    </div>
+
+    <div class="form-group">
+      <label>ชื่อลูกค้า</label>
+      <input type="text" id="customerName" placeholder="กรอกชื่อ-นามสกุล" required>
+    </div>
+
+    <div class="form-group">
+      <label>เบอร์โทรศัพท์</label>
+      <input type="tel" id="customerPhone" placeholder="กรอกเบอร์โทรศัพท์" pattern="[0-9]{9,10}" maxlength="10" required>
+    </div>
+
+    <div class="form-group">
+      <label>รูปแบบการรับสินค้า</label>
+      <select id="receiveType" onchange="receiveChange()" required>
+        <option value="รับประทานที่ร้าน">รับประทานที่ร้าน</option>
+        <option value="ซื้อกลับบ้าน">ซื้อกลับบ้าน</option>
+        <option value="จัดส่ง">จัดส่ง</option>
+      </select>
+    </div>
+
+    <div class="form-group" id="tableBox">
+      <label>เลือกโต๊ะ</label>
+      <select id="tableNumber">
+        <option value="โต๊ะ 1">โต๊ะ 1</option>
+        <option value="โต๊ะ 2">โต๊ะ 2</option>
+        <option value="โต๊ะ 3">โต๊ะ 3</option>
+        <option value="โต๊ะ 4">โต๊ะ 4</option>
+        <option value="โต๊ะ 5">โต๊ะ 5</option>
+      </select>
+    </div>
+
+    <div class="form-group hidden" id="addressBox">
+      <label>ที่อยู่จัดส่ง</label>
+      <textarea id="deliveryAddress" placeholder="กรอกบ้านเลขที่ ถนน ตำบล อำเภอ จังหวัด"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>วิธีชำระเงิน</label>
+      <select id="paymentType" onchange="paymentChange()" required>
+        <option value="เงินสด">เงินสด</option>
+        <option value="โอนเงิน">โอนเงินผ่าน QR Code</option>
+      </select>
+    </div>
+
+    <div id="cashBox">
+      <div class="form-group">
+        <label>จำนวนเงินที่ลูกค้าจ่าย</label>
+        <input type="number" id="cashReceived" min="0" placeholder="กรอกจำนวนเงินที่รับมา" oninput="calculateChange()">
+      </div>
+
+      <div class="order-summary">
+        เงินทอน: <strong id="changeAmount">0 บาท</strong>
+      </div>
+    </div>
+
+    <div id="transferBox" class="hidden">
+      <div class="qr-box">
+        <h3>📱 สแกน QR Code เพื่อชำระเงิน</h3>
+        <img src="qr-promptpay.png" alt="QR Code PromptPay"
+          onerror="this.style.display='none';document.getElementById('qrFallback').style.display='block'">
+        <p id="qrFallback" style="display:none;color:#a35d7d">
+          กรุณาเพิ่มรูป QR Code ชื่อ qr-promptpay.png
+          ในโฟลเดอร์เดียวกับไฟล์เว็บไซต์
+        </p>
+        <p>กรุณาตรวจสอบยอดเงินก่อนยืนยันคำสั่งซื้อ</p>
+      </div>
+    </div>
+
+    <button type="submit" class="main-btn" style="width:100%;margin-top:15px">
+      ยืนยันคำสั่งซื้อ 🌙
+    </button>
+
+  </form>
+</section>
+
+<!-- ประวัติคำสั่งซื้อ -->
+<section class="section" id="history">
+  <div class="section-title">
+    <h2>📋 ประวัติคำสั่งซื้อ</h2>
+    <p>รายการสั่งซื้อที่บันทึกไว้ในอุปกรณ์นี้</p>
+  </div>
+
+  <div class="history-box" id="historyList">
+    <div class="empty">ยังไม่มีประวัติคำสั่งซื้อ</div>
+  </div>
+</section>
+
+<footer>
+  <h2>🌙 HAPPY MOON</h2>
+  <p>เติมความสุขในทุกแก้ว</p>
+  <p>ขอบคุณที่เลือกใช้บริการร้าน HAPPY MOON 💗</p>
+  <small>© 2026 HAPPY MOON Online Drink Shop</small>
+</footer>
+<script>
+// ===============================
+// ข้อมูลสินค้า 24 รายการ
+// ===============================
+
+const menu = [
+  {id:1,name:"อเมริกาโน่",category:"กาแฟ",price:45,desc:"กาแฟดำเข้มข้น หอมละมุน",image:"อเมริกาโน่.jpg"},
+  {id:2,name:"เอสเปรสโซ่",category:"กาแฟ",price:50,desc:"กาแฟช็อตรสเข้มข้น",image:"https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=600&q=85"},
+  {id:3,name:"ลาเต้",category:"กาแฟ",price:50,desc:"กาแฟผสมนมสด รสนุ่มละมุน",image:"ลาเต้.jpg"},
+  {id:4,name:"คาปูชิโน่",category:"กาแฟ",price:55,desc:"กาแฟหอมกรุ่นพร้อมฟองนมนุ่ม",image:"คาปูชิโน่.jpg"},
+  {id:5,name:"มอคค่า",category:"กาแฟ",price:55,desc:"กาแฟผสมช็อกโกแลตเข้มข้น",image:"มอคค่า.jpg"},
+  {id:6,name:"คาราเมลมัคคิอาโต้",category:"กาแฟ",price:60,desc:"กาแฟนมหอมกลิ่นคาราเมล",image:"คาราเมลมัคคิอาโต้.jpg"},
+  {id:7,name:"ชาไทย",category:"ชา",price:40,desc:"ชาไทยหอมหวานมัน",image:"ชาไทย.jpg"},
+  {id:8,name:"ชาเขียว",category:"ชา",price:45,desc:"ชาเขียวหอมกลมกล่อม",image:"ชาเขียว.jpg"},
+  {id:9,name:"ชานมไต้หวัน",category:"ชา",price:45,desc:"ชานมไต้หวันพร้อมไข่มุก",image:"ชานมไต้หวัน.jpg"},
+  {id:10,name:"ชามะนาว",category:"ชา",price:40,desc:"ชาหอมสดชื่นผสมมะนาว",image:"ชามะนาว.jpg"},
+  {id:11,name:"มัทฉะลาเต้",category:"ชา",price:55,desc:"มัทฉะสีเขียวผสมนมสด",image:"มัทฉะลาเต้.jpg"},
+  {id:12,name:"โกโก้",category:"ชา",price:45,desc:"โกโก้เข้มข้นหอมหวาน",image:"โกโก้.jpg"},
+  {id:13,name:"สตรอว์เบอร์รีโซดา",category:"โซดา",price:40,desc:"โซดาสตรอว์เบอร์รีสีชมพูซ่า",image:"สตรอว์เบอร์รี่โซดา.jpg"},
+  {id:14,name:"บลูฮาวายโซดา",category:"โซดา",price:40,desc:"โซดาสีฟ้าสดใสซาบซ่า",image:"บลูฮาวายโซดา.jpg"},
+  {id:15,name:"ลิ้นจี่โซดา",category:"โซดา",price:40,desc:"โซดากลิ่นลิ้นจี่หอมหวาน",image:"ลิ้นจี่โซดา.jpg"},
+  {id:16,name:"แอปเปิ้ลโซดา",category:"โซดา",price:40,desc:"โซดารสแอปเปิ้ลหอมหวาน",image:"แอปเปิ้ลโซดา1.jpg"},
+  {id:17,name:"มะนาวโซดา",category:"โซดา",price:35,desc:"มะนาวโซดาเปรี้ยวซ่าสดชื่น",image:"มะนาวโซดา.jpg"},
+  {id:18,name:"องุ่นโซดา",category:"โซดา",price:40,desc:"โซดากลิ่นองุ่นสดชื่น",image:"องุ่นโซดา.jpg"},
+  {id:19,name:"น้ำส้มสด",category:"สุขภาพ",price:45,desc:"น้ำส้มคั้นสดรสเปรี้ยวหวาน",image:"น้ำส้มสด.jpg"},
+  {id:20,name:"น้ำแตงโม",category:"สุขภาพ",price:40,desc:"น้ำแตงโมสดชื่น ดื่มง่าย",image:"น้ำแตงโม.jpg"},
+  {id:21,name:"น้ำมะนาวน้ำผึ้ง",category:"สุขภาพ",price:45,desc:"น้ำมะนาวผสมน้ำผึ้ง",image:"น้ำมะนาวน้ำผึ้ง.jpg"},
+  {id:22,name:"สมูทตี้สตรอเบอร์รี่",category:"สุขภาพ",price:55,desc:"สตรอว์เบอร์รี่ปั่นเนื้อเนียน",image:"สมูทตี้สตรอเบอร์รี่.jpg"},
+  {id:23,name:"สมูทตี้มะม่วง",category:"สุขภาพ",price:55,desc:"มะม่วงปั่นหอมหวาน",image:"สมูทตี้มะม่วง.jpg"},
+  {id:24,name:"โยเกิร์ตผลไม้",category:"สุขภาพ",price:60,desc:"โยเกิร์ตผสมผลไม้สด",image:"โยเกิร์ตผลไม้.png"}
+];
+
+// ===============================
+// ระบบตะกร้าสินค้า
+// ===============================
+
+let cart = [];
+let currentCategory = "ทั้งหมด";
+
+function showProducts() {
+  const keyword = document.getElementById("searchInput").value.toLowerCase();
+
+  const products = menu.filter(item => {
+    const matchCategory =
+      currentCategory === "ทั้งหมด" ||
+      item.category === currentCategory;
+
+    const matchKeyword =
+      item.name.toLowerCase().includes(keyword) ||
+      item.category.toLowerCase().includes(keyword);
+
+    return matchCategory && matchKeyword;
+  });
+
+  const container = document.getElementById("productList");
+
+  if (products.length === 0) {
+    container.innerHTML = '<div class="empty">ไม่พบเมนูที่ค้นหา</div>';
+    return;
+  }
+
+  container.innerHTML = products.map(item => `
+    <div class="product-card">
+      <img
+        src="${item.image}"
+        alt="${item.name}"
+        loading="lazy"
+        onerror="this.onerror=null;this.src='https://placehold.co/600x400/fff0f6/bd648d?text='+encodeURIComponent(item.name)"
+      >
+      <div class="product-info">
+        <h3>${item.name}</h3>
+        <p>${item.desc}</p>
+        <div class="product-bottom">
+          <span class="price">${item.price} บาท</span>
+          <button class="add-btn" onclick="addCart(${item.id})">
+            + เพิ่ม
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function filterMenu(category, button) {
+  currentCategory = category;
+
+  document.querySelectorAll(".category-btn").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  button.classList.add("active");
+  showProducts();
+}
+
+function addCart(id) {
+  const product = menu.find(item => item.id === id);
+  const existing = cart.find(item => item.id === id);
+
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({...product,qty:1});
+  }
+
+  updateCart();
+  alert("เพิ่ม " + product.name + " ลงในตะกร้าแล้ว 💗");
+}
+
+function changeQty(id, amount) {
+  const item = cart.find(p => p.id === id);
+  if (!item) return;
+
+  item.qty += amount;
+
+  if (item.qty <= 0) {
+    cart = cart.filter(p => p.id !== id);
+  }
+
+  updateCart();
+}
+
+function removeCart(id) {
+  cart = cart.filter(item => item.id !== id);
+  updateCart();
+}
+
+function getTotal() {
+  return cart.reduce((sum,item) =>
+    sum + item.price * item.qty,0);
+}
+
+function updateCart() {
+  const container = document.getElementById("cartItems");
+  const total = getTotal();
+  const count = cart.reduce((sum,item) => sum + item.qty,0);
+
+  document.getElementById("total").textContent = total.toLocaleString();
+  document.getElementById("cartCount").textContent = count;
+
+  if (cart.length === 0) {
+    container.innerHTML =
+      '<div class="empty">ยังไม่มีสินค้าในตะกร้า 🌙</div>';
+  } else {
+    container.innerHTML = cart.map(item => `
+      <div class="cart-item">
+        <div>
+          <h4>${item.name}</h4>
+          <small>${item.price} บาท x ${item.qty}</small>
+        </div>
+
+        <div class="qty-control">
+          <button onclick="changeQty(${item.id},-1)">−</button>
+          <span>${item.qty}</span>
+          <button onclick="changeQty(${item.id},1)">+</button>
+        </div>
+
+        <strong>${(item.price*item.qty).toLocaleString()} บาท</strong>
+        <button class="remove-btn" onclick="removeCart(${item.id})">
+          ลบ
+        </button>
+      </div>
+    `).join("");
+  }
+
+  updateCheckoutSummary();
+  calculateChange();
+}
+
+// ===============================
+// ระบบสั่งซื้อ
+// ===============================
+
+function goToOrder() {
+  if (cart.length === 0) {
+    alert("กรุณาเลือกสินค้าก่อนสั่งซื้อ");
+    return;
+  }
+
+  updateCheckoutSummary();
+  document.getElementById("checkout").scrollIntoView({
+    behavior:"smooth"
+  });
+}
+
+function updateCheckoutSummary() {
+  const items = document.getElementById("checkoutItems");
+
+  if (cart.length === 0) {
+    items.innerHTML = "ยังไม่มีสินค้า";
+  } else {
+    items.innerHTML = cart.map(item =>
+      `<div>${item.name} x ${item.qty} = ${(item.price*item.qty).toLocaleString()} บาท</div>`
+    ).join("");
+  }
+
+  document.getElementById("checkoutTotal").textContent =
+    getTotal().toLocaleString();
+}
+
+function receiveChange() {
+  const type = document.getElementById("receiveType").value;
+  const tableBox = document.getElementById("tableBox");
+  const addressBox = document.getElementById("addressBox");
+  const address = document.getElementById("deliveryAddress");
+
+  tableBox.classList.toggle("hidden",type !== "รับประทานที่ร้าน");
+  addressBox.classList.toggle("hidden",type !== "จัดส่ง");
+
+  address.required = type === "จัดส่ง";
+}
+
+function paymentChange() {
+  const type = document.getElementById("paymentType").value;
+
+  document.getElementById("cashBox").classList.toggle(
+    "hidden",type !== "เงินสด"
+  );
+
+  document.getElementById("transferBox").classList.toggle(
+    "hidden",type !== "โอนเงิน"
+  );
+
+  document.getElementById("cashReceived").required =
+    type === "เงินสด";
+
+  calculateChange();
+}
+
+function calculateChange() {
+  const total = getTotal();
+  const cash = Number(document.getElementById("cashReceived").value || 0);
+  const change = cash - total;
+
+  document.getElementById("changeAmount").textContent =
+    (change >= 0 ? change : 0).toLocaleString() + " บาท";
+}
+
+// ===============================
+// บันทึกและแสดงประวัติคำสั่งซื้อ
+// ===============================
+
+function getOrders() {
+  try {
+    return JSON.parse(localStorage.getItem("happyMoonOrders") || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function showHistory() {
+  const orders = getOrders();
+  const container = document.getElementById("historyList");
+
+  if (orders.length === 0) {
+    container.innerHTML =
+      '<div class="empty">ยังไม่มีประวัติคำสั่งซื้อ</div>';
+    return;
+  }
+
+  container.innerHTML = orders.slice().reverse().map(order => `
+    <div class="history-item">
+      <strong>🌙 คำสั่งซื้อ #${order.id}</strong>
+      <div>วันที่: ${order.date}</div>
+      <div>ลูกค้า: ${order.name}</div>
+      <div>เบอร์โทร: ${order.phone}</div>
+      <div>รายการสินค้า: ${order.items.map(item =>
+        item.name + " x " + item.qty
+      ).join(", ")}</div>
+      <div>ยอดรวม: <strong>${order.total.toLocaleString()} บาท</strong></div>
+      <div>การรับสินค้า: ${order.receive}</div>
+      <div>โต๊ะ: ${order.table}</div>
+      <div>ที่อยู่: ${order.address}</div>
+      <div>การชำระเงิน: ${order.payment}</div>
+      <div>สถานะ: ${order.status}</div>
+      <button onclick="deleteHistory('${order.id}')">ลบประวัติรายการนี้</button>
+    </div>
+  `).join("");
+}
+
+function deleteHistory(id) {
+  if (!confirm("ต้องการลบประวัติคำสั่งซื้อนี้หรือไม่?")) return;
+
+  const orders = getOrders().filter(order => String(order.id) !== String(id));
+  localStorage.setItem("happyMoonOrders",JSON.stringify(orders));
+  showHistory();
+}
+
+// ===============================
+// ยืนยันคำสั่งซื้อ
+// ===============================
+
+document.getElementById("orderForm").addEventListener("submit",function(e) {
+  e.preventDefault();
+
+  if (cart.length === 0) {
+    alert("กรุณาเลือกสินค้าก่อนยืนยันคำสั่งซื้อ");
+    return;
+  }
+
+  const name = document.getElementById("customerName").value.trim();
+  const phone = document.getElementById("customerPhone").value.trim();
+  const receive = document.getElementById("receiveType").value;
+  const payment = document.getElementById("paymentType").value;
+  const total = getTotal();
+
+  if (!/^[0-9]{9,10}$/.test(phone)) {
+    alert("กรุณากรอกเบอร์โทรศัพท์ 9-10 หลัก");
+    return;
+  }
+
+  if (receive === "จัดส่ง" &&
+      !document.getElementById("deliveryAddress").value.trim()) {
+    alert("กรุณากรอกที่อยู่จัดส่ง");
+    return;
+  }
+
+  const cash = Number(document.getElementById("cashReceived").value || 0);
+
+  if (payment === "เงินสด" && cash < total) {
+    alert("จำนวนเงินที่รับมายังไม่เพียงพอ");
+    return;
+  }
+
+  if (payment === "โอนเงิน") {
+    if (!confirm("คุณได้โอนเงินตามยอดที่แสดงเรียบร้อยแล้วหรือไม่?")) {
+      return;
+    }
+  }
+
+  const orders = getOrders();
+
+  const order = {
+    id:Date.now(),
+    date:new Date().toLocaleString("th-TH"),
+    name:name,
+    phone:phone,
+    items:cart.map(item => ({
+      id:item.id,
+      name:item.name,
+      price:item.price,
+      qty:item.qty
+    })),
+    total:total,
+    receive:receive,
+    table:receive === "รับประทานที่ร้าน"
+      ? document.getElementById("tableNumber").value : "-",
+    address:receive === "จัดส่ง"
+      ? document.getElementById("deliveryAddress").value.trim() : "-",
+    payment:payment,
+    cash:payment === "เงินสด" ? cash : "-",
+    change:payment === "เงินสด" ? cash-total : "-",
+    status:payment === "โอนเงิน"
+      ? "รอตรวจสอบการชำระเงิน" : "รับคำสั่งซื้อแล้ว"
+  };
+
+  orders.push(order);
+  localStorage.setItem("happyMoonOrders",JSON.stringify(orders));
+
+  alert(
+    "🎉 สั่งซื้อสำเร็จ!\n" +
+    "ขอบคุณที่ใช้บริการ HAPPY MOON\n" +
+    "ยอดชำระ " + total.toLocaleString() + " บาท"
+  );
+
+  cart = [];
+  updateCart();
+  this.reset();
+  receiveChange();
+  paymentChange();
+  showHistory();
+
+  document.getElementById("history").scrollIntoView({
+    behavior:"smooth"
+  });
+});
+
+// ===============================
+// เริ่มต้นเว็บไซต์
+// ===============================
+
+showProducts();
+updateCart();
+receiveChange();
+paymentChange();
+showHistory();
+
+</script>
+
+</body>
+</html>
